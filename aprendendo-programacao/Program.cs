@@ -1,25 +1,36 @@
-﻿string digiteNome = "Digite seu nome:";
-Console.WriteLine(digiteNome);
-
+﻿Console.WriteLine("Digite seu nome:");
 string nome = Console.ReadLine();
-string mensagemBemVindo = $"Olá, {nome}! Seja bem-vindo!";
-Console.WriteLine(mensagemBemVindo);
 
-string mensagemInformaIdade = $"{nome}, me informe sua idade por favor!";
-Console.WriteLine(mensagemInformaIdade);
+Console.WriteLine($"Olá {nome}, me informe sua Idade por favor!");
+bool eInteiro = int.TryParse(Console.ReadLine(), out int idade);
 
-string idade = Console.ReadLine();
-
-Console.WriteLine($"{nome}, você é estudante? Digite 'S' para sim e 'N' para não.");
+Console.WriteLine("Você é um estudante? Digite 'S' para SIM e 'N' para NÃO");
 string estudante = Console.ReadLine();
+
+ValidaInformacoes(nome, eInteiro, estudante);
+
 decimal valor = 30;
 
 if (Convert.ToInt16(idade) <= 10)
     valor = 10;
 
-if (Convert.ToInt16(idade) >= 65)
-    valor = 15;
-if (estudante == "S")
+else if (Convert.ToInt16(idade) >= 65)
     valor = 15;
 
-Console.WriteLine($"Olá, {nome}! O valor do seu ingresso é R${valor}. Bom filme!");
+else if (estudante == "S")
+    valor = 15;
+
+Console.WriteLine($"Olá {nome}! O valor do seu ingresso é R$ {valor}. Bom filme!");
+
+
+void ValidaInformacoes(string nome, bool eInteiro, string estudante)
+{
+    if (nome.Length < 3)
+        Console.WriteLine("Nome inválido.");
+
+    if (!eInteiro)
+        Console.WriteLine("Idade Inválida.");
+
+    if (!(estudante == "S" || estudante == "N"))
+        Console.WriteLine("opção de estudante Inválida.");
+}
